@@ -1,4 +1,3 @@
-"""Command-line arguments and logging for the fraud detection experiment."""
 import argparse
 import logging
 import sys
