@@ -1,0 +1,52 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Lenovo\Documents\ChatGPT\�����\Credit_card_fraud
+configfile: pytest.ini
+testpaths: test
+plugins: anyio-4.13.0
+collecting ... collected 31 items
+
+test/test_cli.py::test_default_config_has_equal_budgets PASSED           [  3%]
+test/test_cli.py::test_invalid_cli_method PASSED                         [  6%]
+test/test_cli.py::test_full_cli_from_other_directory PASSED              [  9%]
+test/test_data.py::test_exact_shifted_amounts PASSED                     [ 12%]
+test/test_data.py::test_future_and_current_amount_cannot_change_current_history PASSED [ 16%]
+test/test_data.py::test_labels_never_enter_features PASSED               [ 19%]
+test/test_data.py::test_same_time_transactions_do_not_share_current_amounts PASSED [ 22%]
+test/test_data.py::test_time_groups_never_cross_split PASSED             [ 25%]
+test/test_data.py::test_invalid_amount_rejected[nan] PASSED              [ 29%]
+test/test_data.py::test_invalid_amount_rejected[inf] PASSED              [ 32%]
+test/test_data.py::test_invalid_amount_rejected[-1] PASSED               [ 35%]
+test/test_data.py::test_missing_column_rejected PASSED                   [ 38%]
+test/test_data.py::test_partition_without_fraud_rejected PASSED          [ 41%]
+test/test_data.py::test_budget_mismatch_rejected PASSED                  [ 45%]
+test/test_data.py::test_log_decode_and_integer_bounds PASSED             [ 48%]
+test/test_de.py::test_sphere_converges_with_correct_budget_and_bounds PASSED [ 51%]
+test/test_de.py::test_reproducibility_even_when_reusing_optimizer PASSED [ 54%]
+test/test_de.py::test_forced_crossover_at_zero_cr PASSED                 [ 58%]
+test/test_de.py::test_invalid_parameters[kwargs0] PASSED                 [ 61%]
+test/test_de.py::test_invalid_parameters[kwargs1] PASSED                 [ 64%]
+test/test_de.py::test_invalid_parameters[kwargs2] PASSED                 [ 67%]
+test/test_de.py::test_invalid_parameters[kwargs3] PASSED                 [ 70%]
+test/test_de.py::test_invalid_bounds[bounds0] PASSED                     [ 74%]
+test/test_de.py::test_invalid_bounds[bounds1] PASSED                     [ 77%]
+test/test_de.py::test_invalid_bounds[bounds2] PASSED                     [ 80%]
+test/test_de.py::test_invalid_bounds[bounds3] PASSED                     [ 83%]
+test/test_de.py::test_nonfinite_objective_rejected PASSED                [ 87%]
+test/test_de.py::test_initial_population_only PASSED                     [ 90%]
+test/test_model.py::test_model_trains_and_evaluates_on_separate_partition PASSED [ 93%]
+test/test_model.py::test_metrics_on_known_predictions PASSED             [ 96%]
+test/test_model.py::test_predict_requires_fit PASSED                     [100%]
+
+============================== warnings summary ===============================
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\anyio\pytest_plugin.py:14
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\anyio\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\Lenovo\Documents\ChatGPT\�����\Credit_card_fraud\artifacts\test-results.xml -
+======================= 31 passed, 1 warning in 14.67s ========================
