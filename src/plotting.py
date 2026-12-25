@@ -1,5 +1,12 @@
-"""Plot histories on a shared scale: one point per fitted candidate."""
 from pathlib import Path
+import json
+import logging
+import platform
+import joblib
+import lightgbm
+import pandas as pd
+import sklearn
+import yaml
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -56,3 +63,40 @@ def plot_metrics(results, out_path):
             cell.set_facecolor("#eef3f8")
     fig.savefig(out_path, dpi=170)
     plt.close(fig)
+
+
+def json_default(value):
+    if isinstance(value, np.generic):
+        return value.item()
+    raise TypeError(f"Cannot serialize {type(value)}")
+
+
+def save_results(payload, predictions, best_model, output):
+    results = payload["results"]
+    payload["environment"] = dict(
+        python=platform.python_version(), numpy=np.__version__, pandas=pd.__version__,
+        lightgbm=lightgbm.__version__, sklearn=sklearn.__version__,
+        matplotlib=matplotlib.__version__, yaml=yaml.__version__)
+    text = json.dumps(payload, ensure_ascii=False, indent=2, default=json_default)
+    (output / "results.json").write_text(text, encoding="utf-8")
+    text = yaml.safe_dump(payload["config"], allow_unicode=True, sort_keys=False)
+    (output / "config_used.yaml").write_text(text, encoding="utf-8")
+    predictions.to_csv(output / "predictions.csv", index=False)
+    rows = []
+    for result in results:
+        row = dict(method=result["method"], validation_ap=result["score"])
+        row.update(result["test_metrics"])
+        row.update(evaluations=result["evaluations"], search_seconds=result["search_seconds"])
+        rows.append(row)
+        logging_line = f"{result['method']}: validation AP {result['score']:.6f}; test {result['test_metrics']}"
+        logging.info(logging_line)
+    metrics = pd.DataFrame(rows)
+    metrics.to_csv(output / "metrics.csv", index=False)
+    joblib.dump(best_model, output / "best_model.joblib")
+    probabilities = {result["method"]: predictions[result["method"]].to_numpy() for result in results}
+    plot_results(results, output / "convergence.png")
+    plot_test_curves(predictions["actual"], probabilities, output / "precision_recall.png")
+    plot_metrics(results, output / "metrics.png")
+    print("\nSelected using validation:", payload["selected_on_validation"])
+    print(metrics.to_string(index=False))
+    print("Artifacts:", output)

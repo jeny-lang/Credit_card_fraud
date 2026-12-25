@@ -1,4 +1,3 @@
-"""Standalone minimizer using synchronous DE/rand/1/bin."""
 from dataclasses import dataclass
 from collections.abc import Callable, Sequence
 import logging
