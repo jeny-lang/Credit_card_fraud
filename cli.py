@@ -1,4 +1,4 @@
-"""CLI with the same entry point and module layout as the supplied sample."""
+"""CLI for reproducible Credit Card Fraud hyperparameter optimization."""
 import argparse
 import json
 import logging
