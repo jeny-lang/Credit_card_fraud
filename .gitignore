@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+kaggle.json
+data/*.csv
+data/*.download
+artifacts/*.joblib
+artifacts/predictions.csv
+artifacts_smoke/
+artifacts/custom/
+reports/rendered/
