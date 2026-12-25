@@ -1,4 +1,4 @@
-"""Data, causal features and search methods; keeps the sample's module layout."""
+"""Data preparation, causal temporal features and hyperparameter search."""
 from dataclasses import dataclass
 from pathlib import Path
 import hashlib
