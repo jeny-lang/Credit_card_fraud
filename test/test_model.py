@@ -1,4 +1,3 @@
-"""Synthetic fixtures for tests only; reported lab metrics use the real CSV."""
 import numpy as np
 import pandas as pd
 import pytest
